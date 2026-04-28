@@ -1,0 +1,19 @@
+{
+  "name": "read-sql-server",
+  "description": "MCP server for connecting to SQL Server (SQL Auth) and running read-only schema/discovery queries against a privileged login.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Patrick Dwyer",
+    "email": "patrick@patrickdwyer.com"
+  },
+  "homepage": "https://github.com/patrickdwyer33/read-sql-server",
+  "repository": "https://github.com/patrickdwyer33/read-sql-server",
+  "license": "MIT",
+  "keywords": ["sql-server", "mcp", "database", "schema", "claude-code"],
+  "mcpServers": {
+    "read-sql-server": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server.js"]
+    }
+  }
+}
