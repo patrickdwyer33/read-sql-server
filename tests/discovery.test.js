@@ -39,7 +39,7 @@ test("listTables filters by schema and name_like with escaped wildcards", async 
   const { exec, calls } = fakeExecutor(() => []);
   await listTables(exec, { schema: "dbo", name_like: "User%" });
   assert.match(calls[0].sql, /TABLE_SCHEMA = @schema/);
-  assert.match(calls[0].sql, /TABLE_NAME LIKE @name_like ESCAPE '\\\\'/);
+  assert.match(calls[0].sql, /TABLE_NAME LIKE @name_like ESCAPE '\\'/);
   assert.equal(calls[0].params.schema, "dbo");
   assert.equal(calls[0].params.name_like, "%User\\%%");
 });

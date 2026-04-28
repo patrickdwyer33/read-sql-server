@@ -30,7 +30,7 @@ export async function listTables(exec, { schema, name_like } = {}) {
     params.schema = schema;
   }
   if (name_like) {
-    where.push("TABLE_NAME LIKE @name_like ESCAPE '\\\\'");
+    where.push("TABLE_NAME LIKE @name_like ESCAPE '\\'");
     params.name_like = buildLikePattern(name_like);
   }
   const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
